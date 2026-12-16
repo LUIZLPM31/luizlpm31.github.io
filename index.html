@@ -3,816 +3,390 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luiz Paulo Moura | Desenvolvedor Full-Stack & Automação</title>
-  <meta name="description" content="Portfólio de Luiz Paulo Moura — Desenvolvedor Full-Stack e Engenheiro de Automação. Aplicações web, sistemas comerciais (PDV/NF-e) e automações em Python.">
-  <meta property="og:title" content="Luiz Paulo Moura | Desenvolvedor Full-Stack & Automação">
-  <meta property="og:description" content="Transformo ideias e regras de negócio em aplicações web, sistemas de gestão e robôs de operação financeira eficientes.">
+  <title>Luiz Paulo Moura — Desenvolvedor Full-Stack</title>
+  <meta name="description" content="Luiz Paulo Moura, desenvolvedor full-stack. Aplicações web, sistemas comerciais (PDV/NF-e) e automações em Python.">
+  <meta property="og:title" content="Luiz Paulo Moura — Desenvolvedor Full-Stack">
+  <meta property="og:description" content="Aplicações web, sistemas comerciais e automações em Python.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://luizlpm31.github.io">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0a09'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='16' fill='%2334d399'%3EL.%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe6'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%23b4441f'%3EL%3C/text%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Outfit (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          colors: {
+            paper: '#f3efe6',
+            paperdark: '#e9e3d6',
+            ink: '#1c1a17',
+            muted: '#6b645a',
+            line: '#d6cfc1',
+            brick: '#b4441f',
+          },
           fontFamily: {
-            display: ['Outfit', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Instrument Sans', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
           },
         },
       },
     };
   </script>
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* Textura sutil de grade de pontos no fundo */
-    .bg-dot-grid {
-      background-image: radial-gradient(rgba(168, 162, 158, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
+    .link-u {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0% 1px;
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      transition: background-size .35s ease;
     }
-
-    /* Animação de entrada ao rolar */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
+    .link-u:hover { background-size: 100% 1px; }
+    .row-hover { transition: background-color .25s ease; }
+    .row-hover:hover { background-color: #ebe5d8; }
+    .row-hover:hover .row-arrow { transform: translate(3px, -3px); color: #b4441f; }
+    .row-arrow { transition: transform .25s ease, color .25s ease; }
   </style>
 </head>
-<body class="bg-stone-950 text-stone-200 font-sans antialiased selection:bg-emerald-500 selection:text-stone-950 overflow-x-hidden">
+<body class="bg-paper text-ink font-sans antialiased selection:bg-brick selection:text-paper">
 
-  <!-- Brilhos orgânicos de fundo (emerald + amber sutis) -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute inset-0 bg-dot-grid opacity-60"></div>
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
-    <div class="absolute top-[45%] -right-40 h-[360px] w-[360px] rounded-full bg-amber-500/5 blur-[120px]"></div>
-  </div>
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="#inicio" class="font-serif text-lg tracking-tight">Luiz Paulo Moura</a>
 
-  <!-- Navegação -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-stone-950/80 backdrop-blur-xl border-b border-stone-800/80 transition-colors duration-300">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex justify-between items-center">
-      <a href="#inicio" class="group flex items-center gap-2 font-display text-xl font-bold tracking-tight text-stone-100">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <i data-lucide="terminal" class="w-4 h-4"></i>
-        </span>
-        <span>Luiz<span class="text-emerald-400">.dev</span></span>
-      </a>
-
-      <!-- Menu Desktop -->
-      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-stone-400" aria-label="Navegação principal">
-        <a href="#sobre" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Sobre</a>
-        <a href="#habilidades" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Habilidades</a>
-        <a href="#projetos" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Projetos</a>
-        <a href="#certificacoes" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Certificações</a>
-        <a href="#contato" class="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500 hover:text-stone-950 font-semibold transition-all duration-300">
-          Contato
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-muted" aria-label="Navegação principal">
+        <a href="#sobre" class="link-u hover:text-ink transition-colors">Sobre</a>
+        <a href="#stack" class="link-u hover:text-ink transition-colors">Stack</a>
+        <a href="#projetos" class="link-u hover:text-ink transition-colors">Projetos</a>
+        <a href="#certificacoes" class="link-u hover:text-ink transition-colors">Certificações</a>
+        <a href="#contato" class="text-ink font-medium link-u">Contato</a>
       </nav>
 
-      <!-- Botão Menu Mobile -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-label="Abrir menu de navegação"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200"
-      >
-        <i data-lucide="menu" id="icon-menu" class="w-5 h-5"></i>
-        <i data-lucide="x" id="icon-close" class="w-5 h-5 hidden"></i>
+      <button id="menu-btn" type="button" class="md:hidden text-sm font-medium border border-ink px-3 py-1 hover:bg-ink hover:text-paper transition-colors" aria-expanded="false" aria-controls="menu-mobile">
+        Menu
       </button>
     </div>
 
-    <!-- Drawer Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-800/80 bg-stone-950/95 backdrop-blur-xl">
-      <nav class="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-2 text-sm font-medium text-stone-300" aria-label="Navegação mobile">
-        <a href="#sobre" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-900 hover:text-emerald-400 transition">
-          <span>Sobre</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-600"></i>
-        </a>
-        <a href="#habilidades" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-900 hover:text-emerald-400 transition">
-          <span>Habilidades</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-600"></i>
-        </a>
-        <a href="#projetos" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-900 hover:text-emerald-400 transition">
-          <span>Projetos</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-600"></i>
-        </a>
-        <a href="#certificacoes" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-900 hover:text-emerald-400 transition">
-          <span>Certificações</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-600"></i>
-        </a>
-        <a href="#contato" class="mobile-link mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 text-stone-950 font-semibold hover:bg-emerald-400 transition">
-          <span>Vamos conversar</span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-        </a>
-      </nav>
-    </div>
+    <nav id="menu-mobile" class="hidden md:hidden border-t border-line" aria-label="Navegação mobile">
+      <div class="max-w-6xl mx-auto px-6 py-2 flex flex-col text-base">
+        <a href="#sobre" class="m-link py-3 border-b border-line">Sobre</a>
+        <a href="#stack" class="m-link py-3 border-b border-line">Stack</a>
+        <a href="#projetos" class="m-link py-3 border-b border-line">Projetos</a>
+        <a href="#certificacoes" class="m-link py-3 border-b border-line">Certificações</a>
+        <a href="#contato" class="m-link py-3 text-brick">Contato</a>
+      </div>
+    </nav>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="inicio" class="pt-32 pb-20 md:pt-40 md:pb-24 px-6 max-w-5xl mx-auto">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2.5 py-1.5 px-3.5 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-6 border border-emerald-500/25">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-          </span>
-          Disponível para oportunidades
+    <!-- Abertura -->
+    <section id="inicio" class="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-20">
+      <div class="grid md:grid-cols-12 gap-10 md:gap-8">
+        <div class="md:col-span-8">
+          <p class="text-sm text-muted mb-6">Desenvolvedor full-stack · Rio Grande do Sul</p>
+          <h1 class="font-serif text-[2.6rem] leading-[1.08] sm:text-6xl md:text-[4.4rem] tracking-tight font-normal">
+            Eu construo sistemas que <em class="text-brick">resolvem</em> o problema de quem usa — do caixa da loja ao robô que roda de madrugada.
+          </h1>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-6xl font-extrabold text-stone-100 tracking-tight leading-[1.1] mb-6">
-          Olá, eu sou
-          <span class="bg-gradient-to-r from-emerald-400 via-emerald-300 to-amber-300 bg-clip-text text-transparent">
-            Luiz Paulo Moura
-          </span>.
-        </h1>
-
-        <p class="text-lg sm:text-xl text-stone-400 leading-relaxed mb-9 max-w-2xl">
-          Desenvolvedor <span class="text-stone-200 font-medium">Full-Stack</span> e <span class="text-stone-200 font-medium">Engenheiro de Automação</span>. Transformo ideias e regras de negócio em aplicações web, sistemas de gestão e robôs de operação financeira eficientes.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#projetos" class="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-semibold shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:-translate-y-0.5 transition-all duration-300">
-            <span>Ver Projetos</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
-          </a>
-          <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-stone-100 font-semibold border border-stone-800 hover:border-stone-700 hover:-translate-y-0.5 transition-all duration-300">
-            <i data-lucide="github" class="w-4 h-4 text-stone-300 group-hover:text-emerald-400 transition-colors"></i>
-            <span>GitHub</span>
-          </a>
-          <a href="https://www.linkedin.com/in/luiz-paulo-moura-b9a9b521b" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-stone-100 font-semibold border border-stone-800 hover:border-stone-700 hover:-translate-y-0.5 transition-all duration-300">
-            <i data-lucide="linkedin" class="w-4 h-4 text-stone-300 group-hover:text-emerald-400 transition-colors"></i>
-            <span>LinkedIn</span>
-          </a>
-        </div>
-
-        <!-- Destaques rápidos -->
-        <div class="mt-12 pt-8 border-t border-stone-800/70 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div class="flex items-center gap-2.5 text-sm text-stone-400">
-            <i data-lucide="code-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-            <span>Full-Stack Web</span>
+        <aside class="md:col-span-4 md:pt-12 md:pl-8 md:border-l border-line text-[15px] leading-relaxed">
+          <p class="text-muted mb-6">
+            Trabalho com aplicações web, sistemas de PDV com emissão fiscal e automações em Python. Estou cursando ADS e aberto a estágio, vagas júnior e projetos freelance.
+          </p>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-4 border-b border-line pb-2">
+              <dt class="text-muted">Status</dt>
+              <dd>Disponível</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-line pb-2">
+              <dt class="text-muted">Foco</dt>
+              <dd>Web · Automação · Dados</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-line pb-2">
+              <dt class="text-muted">Formação</dt>
+              <dd>ADS — Uniasselvi</dd>
+            </div>
+          </dl>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#projetos" class="inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 text-sm font-medium hover:bg-brick transition-colors">
+              Ver trabalhos
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+            <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-sm font-medium hover:bg-ink hover:text-paper transition-colors">
+              GitHub
+            </a>
           </div>
-          <div class="flex items-center gap-2.5 text-sm text-stone-400">
-            <i data-lucide="bot" class="w-4 h-4 text-amber-400 shrink-0"></i>
-            <span>Automação Python</span>
-          </div>
-          <div class="flex items-center gap-2.5 text-sm text-stone-400">
-            <i data-lucide="receipt" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-            <span>Sistemas PDV / NF-e</span>
-          </div>
-          <div class="flex items-center gap-2.5 text-sm text-stone-400">
-            <i data-lucide="container" class="w-4 h-4 text-amber-400 shrink-0"></i>
-            <span>Cloud & Docker</span>
-          </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Sobre & Formação -->
-    <section id="sobre" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
-      <div class="flex items-center gap-3 mb-2">
-        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">01 / Trajetória</span>
-      </div>
-      <h2 class="font-display text-3xl font-bold text-stone-100 tracking-tight mb-10">Sobre Mim & Formação</h2>
-
-      <div class="grid md:grid-cols-12 gap-8 items-start">
-        <div class="md:col-span-6 space-y-5 text-stone-400 leading-relaxed text-base">
+    <!-- Sobre -->
+    <section id="sobre" class="border-t border-line">
+      <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-12 gap-8">
+        <h2 class="md:col-span-4 font-serif text-3xl md:text-4xl tracking-tight">Sobre</h2>
+        <div class="md:col-span-8 space-y-6 text-lg leading-relaxed">
           <p>
-            Sou técnico em Informática e graduando em <strong class="text-stone-100 font-semibold">Análise e Desenvolvimento de Sistemas (ADS)</strong>. Tenho experiência prática no desenvolvimento de soluções web completas, sistemas comerciais (PDV/NF-e) e automações em Python.
+            Sou técnico em Informática e estudante de Análise e Desenvolvimento de Sistemas. Comecei mexendo em hardware e redes, passei pela segurança da informação e hoje passo a maior parte do tempo escrevendo código para negócios reais.
           </p>
-          <p>
-            Busco unir código limpo, bancos de dados bem estruturados e interfaces funcionais para resolver problemas reais de empresas e usuários com foco em confiabilidade e performance.
+          <p class="text-muted">
+            Gosto de projetos em que a regra de negócio é complicada: nota fiscal, estoque, licenciamento, análise de dados. Prefiro um banco de dados bem modelado e uma interface simples a um monte de efeitos que ninguém pediu.
           </p>
-          <div class="pt-2 flex flex-wrap gap-2.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-800 text-xs text-stone-300">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
-              Código Limpo & APIs REST
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-800 text-xs text-stone-300">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-amber-400"></i>
-              Soluções Comerciais Reais
-            </span>
-          </div>
-        </div>
 
-        <div class="md:col-span-6 space-y-4">
-          <!-- Card Graduação -->
-          <div class="group bg-stone-900/70 hover:bg-stone-900 p-6 rounded-2xl border border-stone-800 hover:border-emerald-500/35 transition-all duration-300 hover:-translate-y-0.5">
-            <div class="flex items-start gap-4">
-              <div class="h-11 w-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-emerald-500 group-hover:text-stone-950">
-                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <span class="inline-block text-[11px] font-mono text-emerald-400 font-semibold uppercase tracking-wider mb-1">Graduação em Andamento</span>
-                <h3 class="font-display text-lg text-stone-100 font-semibold">Análise e Desenvolvimento de Sistemas</h3>
-                <p class="text-sm text-stone-400 mt-1">Uniasselvi</p>
-              </div>
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-6 pt-6 border-t border-line text-base">
+            <div>
+              <p class="text-sm text-muted mb-1">Graduação (em andamento)</p>
+              <p class="font-medium">Análise e Desenvolvimento de Sistemas</p>
+              <p class="text-muted">Uniasselvi</p>
             </div>
-          </div>
-
-          <!-- Card Formação Técnica -->
-          <div class="group bg-stone-900/70 hover:bg-stone-900 p-6 rounded-2xl border border-stone-800 hover:border-amber-500/35 transition-all duration-300 hover:-translate-y-0.5">
-            <div class="flex items-start gap-4">
-              <div class="h-11 w-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-amber-500 group-hover:text-stone-950">
-                <i data-lucide="award" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <span class="inline-block text-[11px] font-mono text-amber-400 font-semibold uppercase tracking-wider mb-1">Formação Técnica & Certificações</span>
-                <h3 class="font-display text-lg text-stone-100 font-semibold">Técnico em Informática & Full-Stack</h3>
-                <p class="text-sm text-stone-400 mt-1 leading-relaxed">
-                  QI Faculdades • Programa Transforma Futuros (Recode) • Google Cybersecurity
-                </p>
-              </div>
+            <div>
+              <p class="text-sm text-muted mb-1">Técnico</p>
+              <p class="font-medium">Técnico em Informática</p>
+              <p class="text-muted">QI Faculdades</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Habilidades -->
-    <section id="habilidades" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
-      <div class="flex items-center gap-3 mb-2">
-        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">02 / Tecnologias</span>
-      </div>
-      <h2 class="font-display text-3xl font-bold text-stone-100 tracking-tight mb-10">Stack Tecnológica</h2>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Front-End -->
-        <div class="group bg-stone-900/70 hover:bg-stone-900 p-6 rounded-2xl border border-stone-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 transition-colors duration-300 group-hover:bg-emerald-500 group-hover:text-stone-950">
-            <i data-lucide="layout" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display text-base font-bold text-stone-100 mb-3">Front-End</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">HTML5</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">CSS3</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Tailwind</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">JavaScript</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">TypeScript</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">React</span>
-          </div>
+    <!-- Stack -->
+    <section id="stack" class="border-t border-line bg-paperdark/50">
+      <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight">Stack</h2>
+          <p class="text-muted mt-3 text-[15px] max-w-xs">O que uso no dia a dia. Sem barras de porcentagem.</p>
         </div>
-
-        <!-- Back-End -->
-        <div class="group bg-stone-900/70 hover:bg-stone-900 p-6 rounded-2xl border border-stone-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-1">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 transition-colors duration-300 group-hover:bg-amber-500 group-hover:text-stone-950">
-            <i data-lucide="server" class="w-5 h-5"></i>
+        <dl class="md:col-span-8 text-base">
+          <div class="grid sm:grid-cols-4 gap-2 sm:gap-6 py-5 border-t border-ink">
+            <dt class="font-medium">Front-end</dt>
+            <dd class="sm:col-span-3 text-muted">HTML, CSS, Tailwind, JavaScript, TypeScript, React</dd>
           </div>
-          <h3 class="font-display text-base font-bold text-stone-100 mb-3">Back-End</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Python (Flask)</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Java 17</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Spring Boot</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">PHP (Laravel)</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Node.js</span>
+          <div class="grid sm:grid-cols-4 gap-2 sm:gap-6 py-5 border-t border-line">
+            <dt class="font-medium">Back-end</dt>
+            <dd class="sm:col-span-3 text-muted">Python (Flask), Java 17 com Spring Boot, PHP com Laravel, Node.js</dd>
           </div>
-        </div>
-
-        <!-- Bancos de Dados -->
-        <div class="group bg-stone-900/70 hover:bg-stone-900 p-6 rounded-2xl border border-stone-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 transition-colors duration-300 group-hover:bg-emerald-500 group-hover:text-stone-950">
-            <i data-lucide="database" class="w-5 h-5"></i>
+          <div class="grid sm:grid-cols-4 gap-2 sm:gap-6 py-5 border-t border-line">
+            <dt class="font-medium">Dados</dt>
+            <dd class="sm:col-span-3 text-muted">PostgreSQL, MySQL, SQLite, Supabase, TiDB Cloud, Pandas</dd>
           </div>
-          <h3 class="font-display text-base font-bold text-stone-100 mb-3">Bancos de Dados</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">PostgreSQL</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">MySQL</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">SQLite</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Supabase</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">TiDB Cloud</span>
+          <div class="grid sm:grid-cols-4 gap-2 sm:gap-6 py-5 border-t border-line border-b">
+            <dt class="font-medium">Infra</dt>
+            <dd class="sm:col-span-3 text-muted">Git, Docker, Linux, VPS na AWS e Oracle Cloud, APIs REST</dd>
           </div>
-        </div>
-
-        <!-- Infra & Outros -->
-        <div class="group bg-stone-900/70 hover:bg-stone-900 p-6 rounded-2xl border border-stone-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-1">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 transition-colors duration-300 group-hover:bg-amber-500 group-hover:text-stone-950">
-            <i data-lucide="cloud" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-display text-base font-bold text-stone-100 mb-3">Infra & Outros</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Git / GitHub</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Docker</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">Linux</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">AWS / Oracle VPS</span>
-            <span class="px-2.5 py-1 rounded-md bg-stone-800/80 text-stone-300 text-xs border border-stone-700/60">APIs REST</span>
-          </div>
-        </div>
+        </dl>
       </div>
     </section>
 
     <!-- Projetos -->
-    <section id="projetos" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">03 / Portfólio</span>
-          <h2 class="font-display text-3xl font-bold text-stone-100 tracking-tight mt-2">Projetos em Destaque</h2>
+    <section id="projetos" class="border-t border-line">
+      <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+        <div class="flex items-end justify-between gap-6 mb-10">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight">Trabalhos selecionados</h2>
+          <a href="https://github.com/LUIZLPM31?tab=repositories" target="_blank" rel="noopener noreferrer" class="hidden sm:inline text-sm text-muted link-u hover:text-ink">Todos os repositórios →</a>
         </div>
 
-        <!-- Filtros de categoria -->
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos por categoria">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-stone-950 transition-all duration-200">
-            Todos
-          </button>
-          <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
-            Full-Stack
-          </button>
-          <button type="button" data-filter="automacao" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
-            Automação
-          </button>
-          <button type="button" data-filter="sistemas" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
-            Sistemas
-          </button>
-        </div>
-      </div>
-
-      <div id="projects-grid" class="grid md:grid-cols-2 gap-6">
-
-        <!-- Projeto 1 -->
-        <article data-category="fullstack" class="project-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-950/60">
-          <div>
-            <div class="flex justify-between items-start gap-4 mb-4">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  <i data-lucide="briefcase" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Full-Stack</span>
-                  <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Conecta Oportunidades</h3>
-                </div>
+        <ol class="border-t border-ink">
+          <li>
+            <a href="https://github.com/LUIZLPM31/Conecta_Oportunidade" target="_blank" rel="noopener noreferrer" class="row-hover grid md:grid-cols-12 gap-3 md:gap-8 py-8 px-2 -mx-2 border-b border-line">
+              <span class="md:col-span-1 font-mono text-sm text-muted">01</span>
+              <div class="md:col-span-5">
+                <h3 class="font-serif text-2xl md:text-[1.75rem] tracking-tight flex items-start gap-2">
+                  Conecta Oportunidades
+                  <i data-lucide="arrow-up-right" class="row-arrow w-5 h-5 mt-1.5 shrink-0"></i>
+                </h3>
+                <p class="text-sm text-muted mt-2">React · Java Spring Boot · Docker</p>
               </div>
-              <a href="https://github.com/LUIZLPM31/Conecta_Oportunidade" target="_blank" rel="noopener noreferrer" aria-label="Ver Conecta Oportunidades no GitHub" class="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-stone-800/80 text-stone-400 hover:text-emerald-400 hover:bg-stone-800 transition-all duration-200">
-                <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-              </a>
-            </div>
-            <p class="text-sm text-stone-400 leading-relaxed mb-6">
-              Plataforma web de impacto social desenvolvida para conectar candidatos a vagas e capacitações profissionais, com arquitetura full-stack completa.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-emerald-300">
-            <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md">React</span>
-            <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md">Java Spring Boot</span>
-            <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md">Docker</span>
-          </div>
-        </article>
-
-        <!-- Projeto 2 -->
-        <article data-category="sistemas" class="project-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-950/60">
-          <div>
-            <div class="flex justify-between items-start gap-4 mb-4">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                  <i data-lucide="receipt" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Sistemas Comerciais</span>
-                  <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Consumer PDV & Fiscal</h3>
-                </div>
+              <p class="md:col-span-6 text-muted leading-relaxed">
+                Plataforma de impacto social que conecta candidatos a vagas e cursos de capacitação. Front em React, API em Spring Boot e ambiente todo containerizado.
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="row-hover grid md:grid-cols-12 gap-3 md:gap-8 py-8 px-2 -mx-2 border-b border-line">
+              <span class="md:col-span-1 font-mono text-sm text-muted">02</span>
+              <div class="md:col-span-5">
+                <h3 class="font-serif text-2xl md:text-[1.75rem] tracking-tight flex items-start gap-2">
+                  Consumer PDV &amp; Fiscal
+                  <i data-lucide="arrow-up-right" class="row-arrow w-5 h-5 mt-1.5 shrink-0"></i>
+                </h3>
+                <p class="text-sm text-muted mt-2">SQL · ACBrLib · XML fiscal</p>
               </div>
-              <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" aria-label="Ver Consumer PDV no GitHub" class="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-stone-800/80 text-stone-400 hover:text-amber-400 hover:bg-stone-800 transition-all duration-200">
-                <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-              </a>
-            </div>
-            <p class="text-sm text-stone-400 leading-relaxed mb-6">
-              Sistema de Ponto de Venda (PDV) comercial com controle de estoque, frente de caixa e emissão de documentos fiscais eletrônicos (NF-e/NFC-e).
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-amber-300">
-            <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-md">SQL</span>
-            <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-md">ACBrLib</span>
-            <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-md">XML Fiscal</span>
-          </div>
-        </article>
-
-        <!-- Projeto 3 -->
-        <article data-category="automacao" class="project-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-950/60">
-          <div>
-            <div class="flex justify-between items-start gap-4 mb-4">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  <i data-lucide="line-chart" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Automação & Dados</span>
-                  <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Automação & Análise de Mercado</h3>
-                </div>
+              <p class="md:col-span-6 text-muted leading-relaxed">
+                Ponto de venda para comércio: frente de caixa, controle de estoque e emissão de NF-e e NFC-e. A parte difícil foi o fiscal — validação de XML, contingência e comunicação com a SEFAZ.
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="row-hover grid md:grid-cols-12 gap-3 md:gap-8 py-8 px-2 -mx-2 border-b border-line">
+              <span class="md:col-span-1 font-mono text-sm text-muted">03</span>
+              <div class="md:col-span-5">
+                <h3 class="font-serif text-2xl md:text-[1.75rem] tracking-tight flex items-start gap-2">
+                  Automação &amp; análise de mercado
+                  <i data-lucide="arrow-up-right" class="row-arrow w-5 h-5 mt-1.5 shrink-0"></i>
+                </h3>
+                <p class="text-sm text-muted mt-2">Python · Pandas · Flask</p>
               </div>
-              <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" aria-label="Ver Automação e Análise de Mercado no GitHub" class="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-stone-800/80 text-stone-400 hover:text-emerald-400 hover:bg-stone-800 transition-all duration-200">
-                <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-              </a>
-            </div>
-            <p class="text-sm text-stone-400 leading-relaxed mb-6">
-              Motor de backtesting, catalogação probabilística de ativos e robôs de execução automatizada com gerenciamento de risco e API de validação de licenças.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-emerald-300">
-            <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md">Python</span>
-            <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md">Pandas</span>
-            <span class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md">Flask API</span>
-          </div>
-        </article>
-
-        <!-- Projeto 4 -->
-        <article data-category="fullstack" class="project-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-950/60">
-          <div>
-            <div class="flex justify-between items-start gap-4 mb-4">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                  <i data-lucide="globe" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Web & Portais</span>
-                  <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Cardápios Digitais & Web Portals</h3>
-                </div>
+              <p class="md:col-span-6 text-muted leading-relaxed">
+                Motor de backtesting, catalogação estatística de ativos e robôs de execução com gerenciamento de risco. Inclui uma API em Flask para validar licenças de uso.
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="row-hover grid md:grid-cols-12 gap-3 md:gap-8 py-8 px-2 -mx-2 border-b border-line">
+              <span class="md:col-span-1 font-mono text-sm text-muted">04</span>
+              <div class="md:col-span-5">
+                <h3 class="font-serif text-2xl md:text-[1.75rem] tracking-tight flex items-start gap-2">
+                  Cardápios digitais
+                  <i data-lucide="arrow-up-right" class="row-arrow w-5 h-5 mt-1.5 shrink-0"></i>
+                </h3>
+                <p class="text-sm text-muted mt-2">TypeScript · Tailwind · PostgreSQL</p>
               </div>
-              <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" aria-label="Ver Cardápios Digitais no GitHub" class="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-stone-800/80 text-stone-400 hover:text-amber-400 hover:bg-stone-800 transition-all duration-200">
-                <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-              </a>
-            </div>
-            <p class="text-sm text-stone-400 leading-relaxed mb-6">
-              Desenvolvimento de aplicações web responsivas, sistemas de pedidos online para comércios locais e integração com bancos de dados em nuvem.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-amber-300">
-            <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-md">TypeScript</span>
-            <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-md">Tailwind CSS</span>
-            <span class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-md">PostgreSQL</span>
-          </div>
-        </article>
-
+              <p class="md:col-span-6 text-muted leading-relaxed">
+                Sites e sistemas de pedido online para comércios locais, responsivos e ligados a banco de dados na nuvem.
+              </p>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Certificações -->
-    <section id="certificacoes" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">04 / Credenciais</span>
-          <h2 class="font-display text-3xl font-bold text-stone-100 tracking-tight mt-2">Certificações & Formações</h2>
-          <p class="text-sm text-stone-400 mt-2">7 certificações concluídas • mais de 860 horas de formação técnica em Desenvolvimento, Dados, IA e Cibersegurança.</p>
+    <section id="certificacoes" class="border-t border-line bg-paperdark/50">
+      <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight">Certificações</h2>
+          <p class="text-muted mt-3 text-[15px] max-w-xs">Cerca de 860 horas de cursos em desenvolvimento, banco de dados, IA e segurança.</p>
         </div>
 
-        <!-- Filtros de Certificações -->
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar certificações por área">
-          <button type="button" data-cert-filter="all" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-stone-950 transition-all duration-200">
-            Todas
-          </button>
-          <button type="button" data-cert-filter="ciberseguranca" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
-            Cibersegurança
-          </button>
-          <button type="button" data-cert-filter="dev" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
-            Desenvolvimento
-          </button>
-          <button type="button" data-cert-filter="dados-ia" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
-            Dados & IA
-          </button>
+        <div class="md:col-span-8">
+          <ul class="text-base">
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-ink">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Google Cybersecurity — Certificado Profissional</p>
+                <p class="text-sm text-muted">Google / Coursera · 9 cursos · Python, Linux, SQL, SIEM, IDS</p>
+              </div>
+              <a href="https://coursera.org/verify/professional-cert/HOKWSX079334" target="_blank" rel="noopener noreferrer" class="col-span-12 sm:col-span-2 sm:text-right text-sm text-brick link-u self-start justify-self-start sm:justify-self-end">verificar ↗</a>
+            </li>
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-line">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Formação de Desenvolvedores — Transforma Futuros</p>
+                <p class="text-sm text-muted">Recode / Instituto BAT Brasil · Java, Spring, React, Python, SQL, Docker</p>
+              </div>
+              <span class="col-span-12 sm:col-span-2 sm:text-right font-mono text-sm text-muted">300h</span>
+            </li>
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-line">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Administrador de Banco de Dados</p>
+                <p class="text-sm text-muted">IFRS · PostgreSQL, MySQL, administração de SGBD · aproveitamento 90,68%</p>
+              </div>
+              <span class="col-span-12 sm:col-span-2 sm:text-right font-mono text-sm text-muted">200h</span>
+            </li>
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-line">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Programador Web</p>
+                <p class="text-sm text-muted">IFRS · HTML, CSS, JavaScript, banco de dados, projeto de sistemas web</p>
+              </div>
+              <span class="col-span-12 sm:col-span-2 sm:text-right font-mono text-sm text-muted">200h</span>
+            </li>
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-line">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Hackers do Bem — Cibersegurança, Nivelamento</p>
+                <p class="text-sm text-muted">SENAI SP / Softex / RNP · redes, Windows, Linux, scripts</p>
+              </div>
+              <span class="col-span-12 sm:col-span-2 sm:text-right font-mono text-sm text-muted">80h</span>
+            </li>
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-line">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Hackers do Bem — Cibersegurança, Básico</p>
+                <p class="text-sm text-muted">SENAI SP / Softex / RNP · nuvem, ameaças, criptografia, GRC</p>
+              </div>
+              <span class="col-span-12 sm:col-span-2 sm:text-right font-mono text-sm text-muted">64h</span>
+            </li>
+            <li class="grid grid-cols-12 gap-3 py-5 border-t border-line border-b">
+              <span class="col-span-3 sm:col-span-2 font-mono text-sm text-muted pt-0.5">2026</span>
+              <div class="col-span-9 sm:col-span-8">
+                <p class="font-medium">Escola de Prompts</p>
+                <p class="text-sm text-muted">Recode / Instituto Localiza · engenharia de prompts e IA aplicada</p>
+              </div>
+              <span class="col-span-12 sm:col-span-2 sm:text-right font-mono text-sm text-muted">20h</span>
+            </li>
+          </ul>
         </div>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-5">
-
-        <!-- Cert 1: Google Cybersecurity -->
-        <article data-cert-category="ciberseguranca" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">9 cursos</span>
-                <span class="font-mono text-[11px] text-stone-500">Out/2026</span>
-              </div>
-            </div>
-            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Google Cybersecurity Professional</h3>
-            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">Google • Coursera</p>
-            <p class="text-sm text-stone-400 leading-relaxed mb-4">
-              Certificado profissional com 9 cursos práticos cobrindo Python para automação de segurança, Linux, SQL, SIEM, IDS, segurança de redes e resposta a incidentes.
-            </p>
-          </div>
-          <div class="pt-3 border-t border-stone-800/80 flex items-center justify-between gap-3">
-            <span class="font-mono text-[11px] text-stone-500">ID: HOKWSX079334</span>
-            <a href="https://coursera.org/verify/professional-cert/HOKWSX079334" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
-              <span>Verificar</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Cert 2: Transforma Futuros -->
-        <article data-cert-category="dev" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
-                <i data-lucide="code-2" class="w-5 h-5"></i>
-              </div>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">300 horas</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Formação de Desenvolvedores — Transforma Futuros</h3>
-            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">Recode • Instituto BAT Brasil</p>
-            <p class="text-sm text-stone-400 leading-relaxed mb-4">
-              Formação Full-Stack em 3 módulos: HTML/CSS/JS, Python, SQL & MongoDB, Linux, Cloud, Docker, IA/Machine Learning, Java (Spring), React/Angular e APIs REST.
-            </p>
-          </div>
-          <div class="pt-3 border-t border-stone-800/80 flex flex-wrap gap-1.5 text-[11px] text-amber-300/90">
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Java Spring</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">React</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Python</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Docker</span>
-          </div>
-        </article>
-
-        <!-- Cert 3: Programador Web (IFRS) -->
-        <article data-cert-category="dev" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
-                <i data-lucide="globe" class="w-5 h-5"></i>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">200 horas</span>
-                <span class="font-mono text-[11px] text-stone-500">Out/2026</span>
-              </div>
-            </div>
-            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Programador Web</h3>
-            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">IFRS — Instituto Federal do Rio Grande do Sul</p>
-            <p class="text-sm text-stone-400 leading-relaxed mb-4">
-              Desenvolvimento web completo abordando HTML, CSS, Lógica de Programação, JavaScript, Banco de Dados e Projetos de Sistemas Web.
-            </p>
-          </div>
-          <div class="pt-3 border-t border-stone-800/80 flex items-center justify-between text-[11px] font-mono text-stone-500">
-            <span>Aproveitamento: 83,59%</span>
-            <span title="Certificado digital IFRS">ID: 6ad0e5b6...80f2f</span>
-          </div>
-        </article>
-
-        <!-- Cert 4: Administrador de Banco de Dados (IFRS) -->
-        <article data-cert-category="dados-ia" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
-                <i data-lucide="database" class="w-5 h-5"></i>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">200 horas</span>
-                <span class="font-mono text-[11px] text-stone-500">Out/2026</span>
-              </div>
-            </div>
-            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Administrador de Banco de Dados</h3>
-            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">IFRS — Instituto Federal do Rio Grande do Sul</p>
-            <p class="text-sm text-stone-400 leading-relaxed mb-4">
-              Modelagem e administração de bancos relacionais com prática intensiva em SQL, PostgreSQL, MySQL e gestão de ambientes de dados.
-            </p>
-          </div>
-          <div class="pt-3 border-t border-stone-800/80 flex items-center justify-between text-[11px] font-mono text-stone-500">
-            <span>Aproveitamento: 90,68%</span>
-            <span title="Certificado digital IFRS">ID: 6ac9b37a...80747</span>
-          </div>
-        </article>
-
-        <!-- Cert 5: Hackers do Bem - Básico -->
-        <article data-cert-category="ciberseguranca" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
-                <i data-lucide="lock" class="w-5 h-5"></i>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">64 horas</span>
-                <span class="font-mono text-[11px] text-stone-500">Dez/2026</span>
-              </div>
-            </div>
-            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Hackers do Bem — Cibersegurança (Básico)</h3>
-            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">SENAI SP • Softex • RNP • MCTI</p>
-            <p class="text-sm text-stone-400 leading-relaxed mb-4">
-              Computação em nuvem, identificação de ameaças e vulnerabilidades cibernéticas, aplicações de criptografia e Governança, Riscos e Compliance (GRC).
-            </p>
-          </div>
-          <div class="pt-3 border-t border-stone-800/80 flex flex-wrap gap-1.5 text-[11px] text-emerald-300/90">
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Cloud</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Criptografia</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">GRC</span>
-          </div>
-        </article>
-
-        <!-- Cert 6: Hackers do Bem - Nivelamento -->
-        <article data-cert-category="ciberseguranca" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
-                <i data-lucide="network" class="w-5 h-5"></i>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">80 horas</span>
-                <span class="font-mono text-[11px] text-stone-500">Dez/2026</span>
-              </div>
-            </div>
-            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Hackers do Bem — Cibersegurança (Nivelamento)</h3>
-            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">SENAI SP • Softex • RNP • MCTI</p>
-            <p class="text-sm text-stone-400 leading-relaxed mb-4">
-              Fundamentos de cibersegurança, arquitetura de redes (IP/IPv6, transporte e aplicação), sistemas Windows e Linux, lógica e desenvolvimento de scripts.
-            </p>
-          </div>
-          <div class="pt-3 border-t border-stone-800/80 flex flex-wrap gap-1.5 text-[11px] text-emerald-300/90">
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Redes IP/IPv6</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Linux</span>
-            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Scripts</span>
-          </div>
-        </article>
-
-        <!-- Cert 7: Escola de Prompts -->
-        <article data-cert-category="dados-ia" class="cert-card group md:col-span-2 bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all duration-300 hover:-translate-y-1">
-          <div class="flex items-start gap-4">
-            <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Escola de Prompts — Inteligência Artificial</h3>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">20 horas</span>
-                <span class="font-mono text-[11px] text-stone-500">Nov/2026</span>
-              </div>
-              <p class="text-xs font-medium text-stone-400 mb-2">Recode • Instituto Localiza</p>
-              <p class="text-sm text-stone-400 leading-relaxed max-w-2xl">
-                Engenharia de prompts, fundamentos de escrita e lógica aplicada para IA, inglês técnico para IA, Design Thinking e aplicações práticas no mundo real.
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-wrap sm:flex-col gap-1.5 shrink-0 text-[11px] text-amber-300/90">
-            <span class="px-2.5 py-1 rounded bg-stone-800/90 border border-stone-700/60 text-center">Prompt Engineering</span>
-            <span class="px-2.5 py-1 rounded bg-stone-800/90 border border-stone-700/60 text-center">IA Aplicada</span>
-          </div>
-        </article>
-
       </div>
     </section>
   </main>
 
-  <!-- Contato / Footer -->
-  <footer id="contato" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-900 via-stone-900 to-emerald-950/30 border border-stone-800 p-8 sm:p-12 text-center">
-      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">05 / Contato</span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-100 tracking-tight mt-2 mb-4">Vamos conversar?</h2>
-      <p class="text-stone-400 max-w-xl mx-auto mb-8 leading-relaxed">
-        Aberto para oportunidades de estágio, desenvolvimento full-stack, automação de processos e parcerias em projetos.
-      </p>
+  <!-- Contato -->
+  <footer id="contato" class="bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-6 pt-20 md:pt-28 pb-10">
+      <p class="text-sm text-paper/60 mb-6">Contato</p>
+      <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.05] max-w-4xl">
+        Tem um projeto ou uma vaga? <em class="text-[#e07a52]">Vamos conversar.</em>
+      </h2>
 
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="https://wa.me/5551993238721?text=Ol%C3%A1%20Luiz%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-semibold shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition-all duration-300">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>WhatsApp</span>
-        </a>
-        <a href="https://www.linkedin.com/in/luiz-paulo-moura-b9a9b521b" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-stone-800/90 hover:bg-stone-800 text-stone-100 font-semibold border border-stone-700 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300">
-          <i data-lucide="linkedin" class="w-4 h-4 text-emerald-400"></i>
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-stone-800/90 hover:bg-stone-800 text-stone-100 font-semibold border border-stone-700 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300">
-          <i data-lucide="github" class="w-4 h-4 text-emerald-400"></i>
-          <span>GitHub</span>
-        </a>
+      <ul class="mt-14 grid sm:grid-cols-3 border-t border-paper/20">
+        <li class="border-b sm:border-b-0 sm:border-r border-paper/20">
+          <a href="https://wa.me/5551993238721?text=Ol%C3%A1%20Luiz%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between py-6 sm:pr-6 hover:text-[#e07a52] transition-colors">
+            <span>
+              <span class="block text-sm text-paper/50">WhatsApp</span>
+              <span class="text-lg">(51) 99323-8721</span>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+          </a>
+        </li>
+        <li class="border-b sm:border-b-0 sm:border-r border-paper/20">
+          <a href="https://www.linkedin.com/in/luiz-paulo-moura-b9a9b521b" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between py-6 sm:px-6 hover:text-[#e07a52] transition-colors">
+            <span>
+              <span class="block text-sm text-paper/50">LinkedIn</span>
+              <span class="text-lg">luiz-paulo-moura</span>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/LUIZLPM31" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between py-6 sm:pl-6 hover:text-[#e07a52] transition-colors">
+            <span>
+              <span class="block text-sm text-paper/50">GitHub</span>
+              <span class="text-lg">LUIZLPM31</span>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+          </a>
+        </li>
+      </ul>
+
+      <div class="mt-16 pt-6 border-t border-paper/20 flex flex-col sm:flex-row justify-between gap-2 text-sm text-paper/50">
+        <p>© 2026 Luiz Paulo Moura</p>
+        <a href="#inicio" class="link-u hover:text-paper w-fit">Voltar ao topo ↑</a>
       </div>
-    </div>
-
-    <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-      <p>© 2026 Luiz Paulo Moura. Todos os direitos reservados.</p>
-      <p class="font-mono text-stone-600">Feito com Tailwind CSS & Lucide</p>
     </div>
   </footer>
 
-  <!-- Botão Voltar ao Topo -->
-  <button
-    id="back-to-top"
-    type="button"
-    aria-label="Voltar ao topo"
-    class="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full bg-stone-900/90 backdrop-blur-md border border-stone-700/80 text-stone-300 hover:text-emerald-400 hover:border-emerald-500/50 shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
-  >
-    <i data-lucide="chevron-up" class="w-5 h-5"></i>
-  </button>
-
   <script>
-    // Inicializa ícones Lucide
     lucide.createIcons();
 
-    // Menu Mobile
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconMenu = document.getElementById('icon-menu');
-    const iconClose = document.getElementById('icon-close');
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu-mobile');
 
-    function toggleMenu(forceClose = false) {
-      const isHidden = mobileMenu.classList.contains('hidden');
-      const shouldOpen = forceClose ? false : isHidden;
-      mobileMenu.classList.toggle('hidden', !shouldOpen);
-      iconMenu.classList.toggle('hidden', shouldOpen);
-      iconClose.classList.toggle('hidden', !shouldOpen);
-      menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? 'Fechar' : 'Menu';
     }
 
-    menuBtn.addEventListener('click', () => toggleMenu());
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => toggleMenu(true));
-    });
-
-    // Filtro de Projetos
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-
-        filterBtns.forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle('bg-emerald-500', isActive);
-          b.classList.toggle('text-stone-950', isActive);
-          b.classList.toggle('bg-stone-900', !isActive);
-          b.classList.toggle('text-stone-400', !isActive);
-          b.classList.toggle('border', !isActive);
-          b.classList.toggle('border-stone-800', !isActive);
-        });
-
-        projectCards.forEach((card) => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !match);
-        });
-      });
-    });
-
-    // Filtro de Certificações
-    const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
-    const certCards = document.querySelectorAll('.cert-card');
-
-    certFilterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.certFilter;
-
-        certFilterBtns.forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle('bg-emerald-500', isActive);
-          b.classList.toggle('text-stone-950', isActive);
-          b.classList.toggle('bg-stone-900', !isActive);
-          b.classList.toggle('text-stone-400', !isActive);
-          b.classList.toggle('border', !isActive);
-          b.classList.toggle('border-stone-800', !isActive);
-        });
-
-        certCards.forEach((card) => {
-          const match = filter === 'all' || card.dataset.certCategory === filter;
-          card.classList.toggle('hidden', !match);
-        });
-      });
-    });
-
-    // Animação Reveal ao rolar (IntersectionObserver)
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach((el) => revealObserver.observe(el));
-
-    // Botão Voltar ao Topo
-    const backToTop = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => {
-      const show = window.scrollY > 400;
-      backToTop.classList.toggle('opacity-0', !show);
-      backToTop.classList.toggle('pointer-events-none', !show);
-      backToTop.classList.toggle('translate-y-3', !show);
-    });
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+    document.querySelectorAll('.m-link').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   </script>
 </body>
 </html>
