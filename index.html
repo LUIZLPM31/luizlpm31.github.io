@@ -86,6 +86,7 @@
         <a href="#sobre" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Sobre</a>
         <a href="#habilidades" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Habilidades</a>
         <a href="#projetos" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Projetos</a>
+        <a href="#certificacoes" class="nav-link px-3.5 py-2 rounded-lg hover:text-stone-100 hover:bg-stone-900/80 transition-all duration-200">Certificações</a>
         <a href="#contato" class="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500 hover:text-stone-950 font-semibold transition-all duration-300">
           Contato
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -119,6 +120,10 @@
         </a>
         <a href="#projetos" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-900 hover:text-emerald-400 transition">
           <span>Projetos</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-600"></i>
+        </a>
+        <a href="#certificacoes" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-900 hover:text-emerald-400 transition">
+          <span>Certificações</span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-stone-600"></i>
         </a>
         <a href="#contato" class="mobile-link mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 text-stone-950 font-semibold hover:bg-emerald-400 transition">
@@ -462,12 +467,215 @@
 
       </div>
     </section>
+
+    <!-- Certificações -->
+    <section id="certificacoes" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">04 / Credenciais</span>
+          <h2 class="font-display text-3xl font-bold text-stone-100 tracking-tight mt-2">Certificações & Formações</h2>
+          <p class="text-sm text-stone-400 mt-2">7 certificações concluídas • mais de 860 horas de formação técnica em Desenvolvimento, Dados, IA e Cibersegurança.</p>
+        </div>
+
+        <!-- Filtros de Certificações -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar certificações por área">
+          <button type="button" data-cert-filter="all" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-stone-950 transition-all duration-200">
+            Todas
+          </button>
+          <button type="button" data-cert-filter="ciberseguranca" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
+            Cibersegurança
+          </button>
+          <button type="button" data-cert-filter="dev" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
+            Desenvolvimento
+          </button>
+          <button type="button" data-cert-filter="dados-ia" class="cert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-stone-400 border border-stone-800 hover:text-stone-200 hover:border-stone-700 transition-all duration-200">
+            Dados & IA
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <!-- Cert 1: Google Cybersecurity -->
+        <article data-cert-category="ciberseguranca" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">9 cursos</span>
+                <span class="font-mono text-[11px] text-stone-500">Out/2026</span>
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Google Cybersecurity Professional</h3>
+            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">Google • Coursera</p>
+            <p class="text-sm text-stone-400 leading-relaxed mb-4">
+              Certificado profissional com 9 cursos práticos cobrindo Python para automação de segurança, Linux, SQL, SIEM, IDS, segurança de redes e resposta a incidentes.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-800/80 flex items-center justify-between gap-3">
+            <span class="font-mono text-[11px] text-stone-500">ID: HOKWSX079334</span>
+            <a href="https://coursera.org/verify/professional-cert/HOKWSX079334" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+              <span>Verificar</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Cert 2: Transforma Futuros -->
+        <article data-cert-category="dev" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">300 horas</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Formação de Desenvolvedores — Transforma Futuros</h3>
+            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">Recode • Instituto BAT Brasil</p>
+            <p class="text-sm text-stone-400 leading-relaxed mb-4">
+              Formação Full-Stack em 3 módulos: HTML/CSS/JS, Python, SQL & MongoDB, Linux, Cloud, Docker, IA/Machine Learning, Java (Spring), React/Angular e APIs REST.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-800/80 flex flex-wrap gap-1.5 text-[11px] text-amber-300/90">
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Java Spring</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">React</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Python</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Docker</span>
+          </div>
+        </article>
+
+        <!-- Cert 3: Programador Web (IFRS) -->
+        <article data-cert-category="dev" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">200 horas</span>
+                <span class="font-mono text-[11px] text-stone-500">Out/2026</span>
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Programador Web</h3>
+            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">IFRS — Instituto Federal do Rio Grande do Sul</p>
+            <p class="text-sm text-stone-400 leading-relaxed mb-4">
+              Desenvolvimento web completo abordando HTML, CSS, Lógica de Programação, JavaScript, Banco de Dados e Projetos de Sistemas Web.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-800/80 flex items-center justify-between text-[11px] font-mono text-stone-500">
+            <span>Aproveitamento: 83,59%</span>
+            <span title="Certificado digital IFRS">ID: 6ad0e5b6...80f2f</span>
+          </div>
+        </article>
+
+        <!-- Cert 4: Administrador de Banco de Dados (IFRS) -->
+        <article data-cert-category="dados-ia" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">200 horas</span>
+                <span class="font-mono text-[11px] text-stone-500">Out/2026</span>
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Administrador de Banco de Dados</h3>
+            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">IFRS — Instituto Federal do Rio Grande do Sul</p>
+            <p class="text-sm text-stone-400 leading-relaxed mb-4">
+              Modelagem e administração de bancos relacionais com prática intensiva em SQL, PostgreSQL, MySQL e gestão de ambientes de dados.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-800/80 flex items-center justify-between text-[11px] font-mono text-stone-500">
+            <span>Aproveitamento: 90,68%</span>
+            <span title="Certificado digital IFRS">ID: 6ac9b37a...80747</span>
+          </div>
+        </article>
+
+        <!-- Cert 5: Hackers do Bem - Básico -->
+        <article data-cert-category="ciberseguranca" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">64 horas</span>
+                <span class="font-mono text-[11px] text-stone-500">Dez/2026</span>
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Hackers do Bem — Cibersegurança (Básico)</h3>
+            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">SENAI SP • Softex • RNP • MCTI</p>
+            <p class="text-sm text-stone-400 leading-relaxed mb-4">
+              Computação em nuvem, identificação de ameaças e vulnerabilidades cibernéticas, aplicações de criptografia e Governança, Riscos e Compliance (GRC).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-800/80 flex flex-wrap gap-1.5 text-[11px] text-emerald-300/90">
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Cloud</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Criptografia</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">GRC</span>
+          </div>
+        </article>
+
+        <!-- Cert 6: Hackers do Bem - Nivelamento -->
+        <article data-cert-category="ciberseguranca" class="cert-card group bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-emerald-500/45 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                <i data-lucide="network" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">80 horas</span>
+                <span class="font-mono text-[11px] text-stone-500">Dez/2026</span>
+              </div>
+            </div>
+            <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-emerald-300 transition-colors">Hackers do Bem — Cibersegurança (Nivelamento)</h3>
+            <p class="text-xs font-medium text-stone-400 mt-1 mb-3">SENAI SP • Softex • RNP • MCTI</p>
+            <p class="text-sm text-stone-400 leading-relaxed mb-4">
+              Fundamentos de cibersegurança, arquitetura de redes (IP/IPv6, transporte e aplicação), sistemas Windows e Linux, lógica e desenvolvimento de scripts.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-800/80 flex flex-wrap gap-1.5 text-[11px] text-emerald-300/90">
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Redes IP/IPv6</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Linux</span>
+            <span class="px-2 py-0.5 rounded bg-stone-800/90 border border-stone-700/60">Scripts</span>
+          </div>
+        </article>
+
+        <!-- Cert 7: Escola de Prompts -->
+        <article data-cert-category="dados-ia" class="cert-card group md:col-span-2 bg-stone-900/70 hover:bg-stone-900 rounded-2xl p-6 border border-stone-800 hover:border-amber-500/45 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-start gap-4">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-display text-lg font-bold text-stone-100 group-hover:text-amber-300 transition-colors">Escola de Prompts — Inteligência Artificial</h3>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">20 horas</span>
+                <span class="font-mono text-[11px] text-stone-500">Nov/2026</span>
+              </div>
+              <p class="text-xs font-medium text-stone-400 mb-2">Recode • Instituto Localiza</p>
+              <p class="text-sm text-stone-400 leading-relaxed max-w-2xl">
+                Engenharia de prompts, fundamentos de escrita e lógica aplicada para IA, inglês técnico para IA, Design Thinking e aplicações práticas no mundo real.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap sm:flex-col gap-1.5 shrink-0 text-[11px] text-amber-300/90">
+            <span class="px-2.5 py-1 rounded bg-stone-800/90 border border-stone-700/60 text-center">Prompt Engineering</span>
+            <span class="px-2.5 py-1 rounded bg-stone-800/90 border border-stone-700/60 text-center">IA Aplicada</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
   </main>
 
   <!-- Contato / Footer -->
   <footer id="contato" class="py-20 px-6 max-w-5xl mx-auto border-t border-stone-800/70 reveal">
     <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-900 via-stone-900 to-emerald-950/30 border border-stone-800 p-8 sm:p-12 text-center">
-      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">04 / Contato</span>
+      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">05 / Contato</span>
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-100 tracking-tight mt-2 mb-4">Vamos conversar?</h2>
       <p class="text-stone-400 max-w-xl mx-auto mb-8 leading-relaxed">
         Aberto para oportunidades de estágio, desenvolvimento full-stack, automação de processos e parcerias em projetos.
@@ -549,6 +757,31 @@
 
         projectCards.forEach((card) => {
           const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Filtro de Certificações
+    const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+    const certCards = document.querySelectorAll('.cert-card');
+
+    certFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.certFilter;
+
+        certFilterBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('bg-emerald-500', isActive);
+          b.classList.toggle('text-stone-950', isActive);
+          b.classList.toggle('bg-stone-900', !isActive);
+          b.classList.toggle('text-stone-400', !isActive);
+          b.classList.toggle('border', !isActive);
+          b.classList.toggle('border-stone-800', !isActive);
+        });
+
+        certCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.certCategory === filter;
           card.classList.toggle('hidden', !match);
         });
       });
